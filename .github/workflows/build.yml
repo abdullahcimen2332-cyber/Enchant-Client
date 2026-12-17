@@ -1,6 +1,4 @@
-
-name: Build Enchant Client
-
+name: Build
 on:
   push:
   workflow_dispatch:
@@ -11,31 +9,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: 21
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: 8.14
 
-      - name: Extract project
-        run: unzip -q EnchantClient-Fabric-1.21.10.zip -d project
+      - name: Build
+        run: gradle build
 
-      - name: Fix imports
-        run: |
-          sed -i '/import net.minecraft.client.ParticleStatus;/d' project/EnchantClient/src/main/java/com/enchantclient/EnchantClient.java
-          sed -i '/import net.minecraft.client.CloudStatus;/d' project/EnchantClient/src/main/java/com/enchantclient/EnchantClient.java
-      - name: Build JAR
-        run: |
-          sed -i '/ParticleStatus/d' src/main/java/com/enchantclient/EnchantClient.java
-          sed -i '/CloudStatus/d' src/main/java/com/enchantclient/EnchantClient.java
-          gradle build --no-daemon
-        working-directory: project/EnchantClient
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: EnchantClient-JAR
-          path: project/EnchantClient/build/libs/*.jar
+          name: enchant-client
+          path: build/libs/*.jar
