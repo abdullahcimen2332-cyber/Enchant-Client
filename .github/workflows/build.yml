@@ -1,0 +1,38 @@
+
+name: Build Enchant Client
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+
+      - name: Extract project
+        run: unzip -q EnchantClient-Fabric-1.21.10.zip -d project
+
+      - name: Build JAR
+        run: gradle build --no-daemon
+        working-directory: project/EnchantClient
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnchantClient-JAR
+          path: project/EnchantClient/build/libs/*.jar
