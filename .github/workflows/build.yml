@@ -36,3 +36,5 @@ jobs:
         with:
           name: EnchantClient-JAR
           path: project/EnchantClient/build/libs/*.jar
+      - name: Extract project
+        run: unzip -q EnchantClient-Fabric-1.21.10.zip -d project
