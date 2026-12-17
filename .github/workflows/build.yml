@@ -27,9 +27,11 @@ jobs:
         run: |
           sed -i '/import net.minecraft.client.ParticleStatus;/d' project/EnchantClient/src/main/java/com/enchantclient/EnchantClient.java
           sed -i '/import net.minecraft.client.CloudStatus;/d' project/EnchantClient/src/main/java/com/enchantclient/EnchantClient.java
-
       - name: Build JAR
-        run: gradle build --no-daemon
+        run: |
+          sed -i '/ParticleStatus/d' src/main/java/com/enchantclient/EnchantClient.java
+          sed -i '/CloudStatus/d' src/main/java/com/enchantclient/EnchantClient.java
+          gradle build --no-daemon
         working-directory: project/EnchantClient
 
       - name: Upload JAR
