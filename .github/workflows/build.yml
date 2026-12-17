@@ -27,6 +27,10 @@ jobs:
       - name: Extract project
         run: unzip -q EnchantClient-Fabric-1.21.10.zip -d project
 
+      - name: Fix imports
+        run: |
+          sed -i '/ParticleStatus/d' project/EnchantClient/src/main/java/com/enchantclient/EnchantClient.java
+
       - name: Build JAR
         run: gradle build --no-daemon
         working-directory: project/EnchantClient
